@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Designer Brief Generator</title>
+    <meta
+      name="description"
+      content="A one-page wizard for creating a structured design brief."
+    >
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="noise" aria-hidden="true"></div>
+    <main class="app-shell">
+      <section class="form-panel">
+        <div class="panel-top">
+          <div>
+            <p class="eyebrow">Designer-side clarity tool</p>
+            <h1>Designer Brief Generator</h1>
+            <p class="step-meta">Step <span id="step-current">1</span> / 6</p>
+            <p class="step-title">Building the project foundation</p>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-bar" id="progress-bar"></div>
+          </div>
+        </div>
+
+        <form id="brief-form" class="brief-form" novalidate>
+          <section class="step is-active" data-step="0">
+            <label class="question" for="goal">
+              What is the main job the future website or app should do?
+            </label>
+            <textarea
+              id="goal"
+              name="goal"
+              rows="7"
+              placeholder="For example: clearly present the service, build trust, generate leads..."
+              required
+            ></textarea>
+          </section>
+
+          <section class="step" data-step="1" hidden>
+            <label class="question" for="audience">
+              Who is your target audience? Describe them briefly.
+            </label>
+            <textarea
+              id="audience"
+              name="audience"
+              rows="7"
+              placeholder="Who are these people, what matters to them, what is their context? What age are they? Gender?"
+              required
+            ></textarea>
+          </section>
+
+          <section class="step" data-step="2" hidden>
+            <p class="question">
+              Choose three words that best describe the desired style
+              (from the list or your own)
+            </p>
+            <div class="chips" aria-label="Style suggestions">
+              <button class="chip-button" type="button" data-chip-value="minimalist">minimalist</button>
+              <button class="chip-button" type="button" data-chip-value="bold">bold</button>
+              <button class="chip-button" type="button" data-chip-value="intelligent">intelligent</button>
+              <button class="chip-button" type="button" data-chip-value="warm">warm</button>
+              <button class="chip-button" type="button" data-chip-value="tech-forward">tech-forward</button>
+              <button class="chip-button" type="button" data-chip-value="cinematic">cinematic</button>
+              <button class="chip-button" type="button" data-chip-value="editorial">editorial</button>
+              <button class="chip-button" type="button" data-chip-value="playful">playful</button>
+              <button class="chip-button" type="button" data-chip-value="premium">premium</button>
+              <button class="chip-button" type="button" data-chip-value="refined">refined</button>
+              <button class="chip-button" type="button" data-chip-value="expressive">expressive</button>
+              <button class="chip-button" type="button" data-chip-value="elegant">elegant</button>
+              <button class="chip-button" type="button" data-chip-value="futuristic">futuristic</button>
+              <button class="chip-button" type="button" data-chip-value="organic">organic</button>
+              <button class="chip-button" type="button" data-chip-value="clean">clean</button>
+              <button class="chip-button" type="button" data-chip-value="experimental">experimental</button>
+            </div>
+            <div class="style-grid">
+              <label class="field" for="style-1">
+                <span>Word 1</span>
+                <input id="style-1" name="style1" type="text" placeholder="For example: expressive" required>
+              </label>
+              <label class="field" for="style-2">
+                <span>Word 2</span>
+                <input id="style-2" name="style2" type="text" placeholder="For example: minimalist" required>
+              </label>
+              <label class="field" for="style-3">
+                <span>Word 3</span>
+                <input id="style-3" name="style3" type="text" placeholder="For example: clear" required>
+              </label>
+            </div>
+          </section>
+
+          <section class="step" data-step="3" hidden>
+            <p class="question">
+              Which of these directions feels closest to what you want?
+            </p>
+            <div class="visual-options" role="radiogroup" aria-label="Visual directions">
+              <label class="visual-card" for="direction-minimal">
+                <input id="direction-minimal" name="direction" type="radio" value="Minimalism" required>
+                <img class="visual-image" src="https://image.thum.io/get/width/760/crop/520/noanimate/https://www.apple.com/" alt="Example of a minimalist website">
+                <span class="visual-title">Minimalism</span>
+                <span class="visual-source">Example: Apple</span>
+              </label>
+              <label class="visual-card" for="direction-brutalism">
+                <input id="direction-brutalism" name="direction" type="radio" value="Brutalism" required>
+                <img class="visual-image" src="https://image.thum.io/get/width/760/crop/520/noanimate/https://brutalistwebsites.com/" alt="Example of a brutalist website">
+                <span class="visual-title">Brutalism</span>
+                <span class="visual-source">Example: Brutalist Websites</span>
+              </label>
+              <label class="visual-card" for="direction-neumorphism">
+                <input id="direction-neumorphism" name="direction" type="radio" value="Neumorphism" required>
+                <img class="visual-image" src="https://image.thum.io/get/width/760/crop/520/noanimate/https://neumorphism.io/" alt="Example of a neumorphism website">
+                <span class="visual-title">Neumorphism</span>
+                <span class="visual-source">Example: Neumorphism.io</span>
+              </label>
+              <label class="visual-card" for="direction-glassmorphism">
+                <input id="direction-glassmorphism" name="direction" type="radio" value="Glassmorphism" required>
+                <img class="visual-image" src="https://image.thum.io/get/width/760/crop/520/noanimate/https://www.rive.app/" alt="Example of a glassmorphism website">
+                <span class="visual-title">Glassmorphism</span>
+                <span class="visual-source">Example: Rive</span>
+              </label>
+              <label class="visual-card" for="direction-skeuomorphism">
+                <input id="direction-skeuomorphism" name="direction" type="radio" value="Skeuomorphism" required>
+                <img class="visual-image" src="https://image.thum.io/get/width/760/crop/520/noanimate/https://www.tapbots.com/" alt="Example of a skeuomorphic website">
+                <span class="visual-title">Skeuomorphism</span>
+                <span class="visual-source">Example: Tapbots</span>
+              </label>
+              <label class="visual-card" for="direction-gradient">
+                <input id="direction-gradient" name="direction" type="radio" value="Gradient / vibrant style" required>
+                <img class="visual-image" src="https://image.thum.io/get/width/760/crop/520/noanimate/https://stripe.com/" alt="Example of a vibrant gradient website">
+                <span class="visual-title">Gradient / vibrant style</span>
+                <span class="visual-source">Example: Stripe</span>
+              </label>
+              <label class="visual-card" for="direction-flat">
+                <input id="direction-flat" name="direction" type="radio" value="Flat design" required>
+                <img class="visual-image" src="https://image.thum.io/get/width/760/crop/520/noanimate/https://trello.com/" alt="Example of a flat design website">
+                <span class="visual-title">Flat design</span>
+                <span class="visual-source">Example: Trello</span>
+              </label>
+              <label class="visual-card" for="direction-material">
+                <input id="direction-material" name="direction" type="radio" value="Material Design" required>
+                <img class="visual-image" src="https://image.thum.io/get/width/760/crop/520/noanimate/https://m3.material.io/" alt="Example of a Material Design website">
+                <span class="visual-title">Material Design</span>
+                <span class="visual-source">Example: Material 3</span>
+              </label>
+              <label class="visual-card" for="direction-typography">
+                <input id="direction-typography" name="direction" type="radio" value="Typography-led style" required>
+                <img class="visual-image" src="https://image.thum.io/get/width/760/crop/520/noanimate/https://medium.com/" alt="Example of a typography-led website">
+                <span class="visual-title">Typography-led style</span>
+                <span class="visual-source">Example: Medium</span>
+              </label>
+              <label class="visual-card" for="direction-punk">
+                <input id="direction-punk" name="direction" type="radio" value="Punk" required>
+                <img class="visual-image" src="https://image.thum.io/get/width/760/crop/520/noanimate/https://www.itsnicethat.com/" alt="Example of a punk-style website">
+                <span class="visual-title">Punk</span>
+                <span class="visual-source">Example: It's Nice That</span>
+              </label>
+              <label class="visual-card" for="direction-retro">
+                <input id="direction-retro" name="direction" type="radio" value="Retro / vintage" required>
+                <img class="visual-image" src="https://image.thum.io/get/width/760/crop/520/noanimate/https://www.cameronsworld.net/" alt="Example of a retro website">
+                <span class="visual-title">Retro / vintage</span>
+                <span class="visual-source">Example: Cameron's World</span>
+              </label>
+              <label class="visual-card" for="direction-cyberpunk">
+                <input id="direction-cyberpunk" name="direction" type="radio" value="Cyberpunk / futurism" required>
+                <img class="visual-image" src="https://image.thum.io/get/width/760/crop/520/noanimate/https://www.cyberpunk.net/" alt="Example of a cyberpunk website">
+                <span class="visual-title">Cyberpunk / futurism</span>
+                <span class="visual-source">Example: Cyberpunk 2077</span>
+              </label>
+              <label class="visual-card" for="direction-organic">
+                <input id="direction-organic" name="direction" type="radio" value="Organic / nature-inspired" required>
+                <img class="visual-image" src="https://image.thum.io/get/width/760/crop/520/noanimate/https://www.aesop.com/" alt="Example of an organic website">
+                <span class="visual-title">Organic / nature-inspired</span>
+                <span class="visual-source">Example: Aesop</span>
+              </label>
+              <label class="visual-card" for="direction-experimental">
+                <input id="direction-experimental" name="direction" type="radio" value="Experimental / avant-garde" required>
+                <img class="visual-image" src="https://image.thum.io/get/width/760/crop/520/noanimate/https://activetheory.net/" alt="Example of an experimental website">
+                <span class="visual-title">Experimental / avant-garde</span>
+                <span class="visual-source">Example: Active Theory</span>
+              </label>
+              <label class="visual-card" for="direction-editorial">
+                <input id="direction-editorial" name="direction" type="radio" value="Editorial / magazine style" required>
+                <img class="visual-image" src="https://image.thum.io/get/width/760/crop/520/noanimate/https://www.nytimes.com/" alt="Example of an editorial website">
+                <span class="visual-title">Editorial / magazine style</span>
+                <span class="visual-source">Example: The New York Times</span>
+              </label>
+              <label class="visual-card visual-card-text" for="direction-none">
+                <input id="direction-none" name="direction" type="radio" value="None of these" required>
+                <span class="visual-title">None of these</span>
+              </label>
+            </div>
+          </section>
+
+          <section class="step" data-step="4" hidden>
+            <label class="question" for="references">
+              Share 1-2 links to projects you like for their style or functionality
+            </label>
+            <textarea
+              id="references"
+              name="references"
+              rows="7"
+              placeholder="You can paste links as a list or briefly note what exactly you like."
+              required
+            ></textarea>
+          </section>
+
+          <section class="step" data-step="5" hidden>
+            <label class="question" for="must-have">
+              Which elements or pages must be included?
+            </label>
+            <textarea
+              id="must-have"
+              name="mustHave"
+              rows="7"
+              placeholder="For example: homepage, about, services, case studies, FAQ, contact form..."
+              required
+            ></textarea>
+          </section>
+
+          <p class="error-message" id="error-message" aria-live="polite"></p>
+
+          <div class="form-actions">
+            <button class="button button-secondary" id="back-button" type="button" hidden>
+              Back
+            </button>
+            <button class="button button-primary" id="next-button" type="button">
+              Next
+            </button>
+            <button class="button button-primary" id="submit-button" type="submit" hidden>
+              Generate brief
+            </button>
+          </div>
+        </form>
+
+        <section class="result-card" id="result-card" hidden>
+          <div class="result-head">
+            <p class="eyebrow">Structured output</p>
+            <h2>Project Brief</h2>
+          </div>
+          <div class="result-body" id="result-body"></div>
+          <div class="result-actions">
+            <button class="button button-primary" id="copy-button" type="button">Copy</button>
+            <button class="button button-secondary" id="restart-button" type="button">Start over</button>
+          </div>
+          <p class="copy-state" id="copy-state" aria-live="polite"></p>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>
